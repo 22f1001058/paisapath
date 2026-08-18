@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: paisapath
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: node --experimental-sqlite server/index.js
+    healthCheckPath: /api/state
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.12.0
+      - key: NODE_OPTIONS
+        value: --experimental-sqlite
+      # Optional — add your AI provider key in the Render dashboard:
+      # - key: OPENAI_API_KEY
+      #   sync: false
